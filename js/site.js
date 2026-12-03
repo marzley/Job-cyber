@@ -117,3 +117,50 @@
         window.open("https://wa.me/254110868366?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
 })();
+
+// Contact panel: open/closed now, in Kenya time (Mon–Sat 7am–8pm, Sun 2pm–8pm).
+(function () {
+    var box = document.querySelector('[data-open-status]');
+    if (!box) return;
+    function update() {
+        var parts = {};
+        new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+            .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+        var mins = parseInt(parts.hour, 10) * 60 + parseInt(parts.minute, 10);
+        var sun = parts.weekday === 'Sun';
+        var opens = sun ? 14 * 60 : 7 * 60, closes = 20 * 60;
+        var open = mins >= opens && mins < closes;
+        var time = parts.hour + ':' + parts.minute;
+        var next = mins < opens ? (sun ? 'today at 2:00pm' : 'today at 7:00am')
+                 : (parts.weekday === 'Sat' ? 'tomorrow (Sunday) at 2:00pm' : 'tomorrow at 7:00am');
+        box.classList.toggle('is-open', open);
+        box.classList.toggle('is-closed', !open);
+        box.querySelector('[data-status-title]').textContent = open ? 'Open now' : 'Closed now';
+        box.querySelector('[data-status-text]').textContent = open
+            ? "It's " + time + " in Kenya and we're open until 8:00pm. Walk in, call or WhatsApp us."
+            : "It's " + time + " in Kenya. We open " + next + ". Send a WhatsApp now and we'll reply first thing.";
+    }
+    update();
+    setInterval(update, 60000);
+})();
+// Tabs (How it works): one panel at a time; arrow keys move between tabs.
+document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
+    function show(tab, focus) {
+        tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t); });
+        t.addEventListener('keydown', function (e) {
+            var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+        });
+    });
+    show(tabs[0]);
+});

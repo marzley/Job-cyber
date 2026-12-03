@@ -576,3 +576,48 @@ a.card:hover .icon-tile { background: var(--teal); color: #fff; }
 .online-grid span { font-size: .85rem; }
 @media (max-width: 900px) { .online-band { grid-template-columns: 1fr; } }
 @media (max-width: 460px) { .online-grid { grid-template-columns: 1fr; } }
+/* Services: one-tap WhatsApp requests */
+.quick-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.quick-grid a {
+    display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; height: 100%;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; color: var(--fg);
+    text-decoration: none; transition: .25s var(--ease);
+}
+.quick-grid a:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: var(--shadow); }
+.quick-grid a > i:first-child { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal-text); font-size: 1.15rem; }
+.quick-grid strong { display: block; color: var(--heading); font-size: 1rem; }
+.quick-grid small { display: block; color: var(--fg-muted); font-size: .86rem; margin-top: 2px; }
+.quick-grid .go { color: var(--fg-faint); transition: .25s var(--ease); }
+.quick-grid a:hover .go { color: var(--coral-text); transform: translateX(3px); }
+@media (max-width: 1000px) { .quick-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .quick-grid { grid-template-columns: 1fr; } }
+
+/* Guides: "we've got you" contact block */
+.got-you { margin-top: 36px; border-radius: var(--r-card); padding: clamp(22px, 4vw, 36px); background: var(--panel); border: 1px solid var(--line); }
+.got-you h2 { margin: 0 0 6px; }
+.got-you > p { color: var(--fg-muted); margin: 0 0 18px; }
+.got-you ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.got-you li > a { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; color: var(--fg); text-decoration: none; height: 100%; }
+.got-you li > a:hover { border-color: var(--teal); }
+.got-you i { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--coral); color: var(--indigo); }
+.got-you strong { display: block; color: var(--heading); }
+.got-you small { display: block; color: var(--fg-muted); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .got-you ul { grid-template-columns: 1fr; } }
+
+/* Tools page */
+.tool-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: clamp(20px, 4vw, 36px); max-width: 860px; }
+.field { display: grid; gap: 6px; font-weight: 600; color: var(--heading); font-size: .92rem; }
+.field[hidden] { display: none; }
+.field input, .field select, .field textarea { width: 100%; font: 400 1rem var(--font); color: var(--fg); background: var(--card-soft); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 13px 14px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-note { margin: 0; color: var(--fg-muted); font-size: .88rem; }
+.tool-card .ticks { margin: 20px 0 24px; }
+.countdown { text-align: center; }
+.countdown strong { display: block; font: 700 clamp(3rem, 9vw, 6rem) / 1 var(--display); color: #fff; }
+.countdown span { font-size: 1.05rem; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* Seven nav links: keep the header on one line on small laptops */
+.brand-name, .header-cta { white-space: nowrap; }
+@media (min-width: 1001px) and (max-width: 1160px) { .brand-name { display: none; } .main-nav a { padding-left: 10px; padding-right: 10px; } }

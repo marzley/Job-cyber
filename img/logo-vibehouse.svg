@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160" role="img" aria-label="VibeHouse Media and Entertainment">
+<rect width="480" height="160" rx="18" fill="#ffffff"/>
+<path d="M24 82 L80 34 L136 82 L124 82 L124 126 L36 126 L36 82 Z" fill="#3b1c71"/>
+<path d="M48 100 h8 l6 -18 l10 36 l10 -46 l10 38 l6 -10 h14" fill="none" stroke="#ff7043" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="43" font-weight="800" fill="#3b1c71">VIBE<tspan fill="#ff7043">HOUSE</tspan></text>
+<text x="152" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.2" fill="#4a5470">MEDIA &amp; ENTERTAINMENT</text>
+</svg>

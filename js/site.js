@@ -164,3 +164,12 @@ document.querySelectorAll('[data-tabs]').forEach(function (box) {
     });
     show(tabs[0]);
 });
+/* Count WhatsApp, call and email clicks. Does nothing until an analytics tag
+   (Google Analytics "gtag") is added to the pages. No personal data is sent. */
+document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || typeof window.gtag !== "function") { return; }
+    var href = a.getAttribute("href");
+    var method = href.indexOf("https://wa.me/") === 0 ? "whatsapp" : href.indexOf("tel:") === 0 ? "call" : href.indexOf("mailto:") === 0 ? "email" : "";
+    if (method) { window.gtag("event", "contact_click", { method: method, page: location.pathname }); }
+});

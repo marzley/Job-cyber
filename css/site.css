@@ -624,3 +624,7 @@ a.card:hover .icon-tile { background: var(--teal); color: #fff; }
 
 /* Owner photo: always show the whole picture */
 #job-karani .split img { width: 100%; height: auto; aspect-ratio: 801 / 601; object-fit: cover; }
+
+/* Owner photo on the home page, and two-column quick links */
+.split img.owner-photo { width: 100%; height: auto; aspect-ratio: 801 / 601; object-fit: cover; }
+@media (min-width: 641px) { .quick-grid-2 { grid-template-columns: repeat(2, 1fr); } }

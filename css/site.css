@@ -28,8 +28,8 @@
     --fg-faint: #8d93a5;
     --line: #e3e7f0;
     --chip: #ffffff;
-    --glass: rgba(245, 247, 251, .84);
-    --glass-border: rgba(255, 255, 255, .7);
+    --glass: rgba(255, 255, 255, .98);
+    --glass-border: rgba(16, 27, 63, .08);
     --on-ink: #ffffff;
     --on-ink-muted: rgba(255, 255, 255, .72);
     --r-panel: 44px;
@@ -61,7 +61,7 @@
     --teal-soft: #0d3940;
     --coral-text: #ff9a76;
     --coral-soft: #3d1f1a;
-    --glass: rgba(17, 26, 58, .84);
+    --glass: rgba(17, 26, 58, .98);
     --glass-border: rgba(255, 255, 255, .08);
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .3);
 }
@@ -152,7 +152,7 @@ a:hover .link-arrow::after, .link-arrow:hover::after { transform: translateX(4px
     max-width: calc(var(--maxw) + 40px); padding: 0 10px 0 18px;
     background: var(--glass); border: 1px solid var(--glass-border); border-radius: 22px;
     backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
-    box-shadow: 0 8px 30px rgba(16, 27, 63, .08);
+    box-shadow: 0 8px 30px rgba(16, 27, 63, .14);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 1.3rem; color: var(--heading) !important; letter-spacing: -.02em; }
 .brand-logo { height: 40px; width: auto; }
@@ -178,6 +178,7 @@ a:hover .link-arrow::after, .link-arrow:hover::after { transform: translateX(4px
 @media (max-width: 1000px) {
     .menu-btn { display: grid; }
     .header-cta { display: none; }
+    .header-actions { margin-left: auto; }
     .main-nav {
         position: absolute; top: 74px; left: var(--edge); right: var(--edge); flex-direction: column; align-items: stretch;
         background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 10px;
@@ -209,6 +210,9 @@ a:hover .link-arrow::after, .link-arrow:hover::after { transform: translateX(4px
 .hero-card h1 { color: #fff; margin: 22px 0 20px; }
 .hero-card h1 em { font-style: normal; color: #FF8A65; }
 .hero-card p { color: var(--on-ink-muted); font-size: 1.15rem; max-width: 560px; }
+.hero-card h1.hero-welcome { font-size: clamp(2.9rem, 8vw, 5.6rem); line-height: 1; margin-bottom: 18px; }
+.hero-welcome span { display: block; font-size: .62em; font-weight: 600; letter-spacing: -.01em; color: rgba(255, 255, 255, .85); margin-bottom: .2em; }
+.hero-card .hero-tagline { font-family: var(--display); font-weight: 600; color: #fff; font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.25; letter-spacing: -.01em; margin-bottom: 14px; }
 .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero-photo { position: relative; }
 .hero-photo img { border-radius: 32px; aspect-ratio: 4 / 4.4; object-fit: cover; width: 100%; box-shadow: var(--shadow-lg); }

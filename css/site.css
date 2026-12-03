@@ -621,3 +621,6 @@ a.card:hover .icon-tile { background: var(--teal); color: #fff; }
 /* Seven nav links: keep the header on one line on small laptops */
 .brand-name, .header-cta { white-space: nowrap; }
 @media (min-width: 1001px) and (max-width: 1160px) { .brand-name { display: none; } .main-nav a { padding-left: 10px; padding-right: 10px; } }
+
+/* Owner photo: always show the whole picture */
+#job-karani .split img { width: 100%; height: auto; aspect-ratio: 801 / 601; object-fit: cover; }
